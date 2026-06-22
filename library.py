@@ -102,3 +102,61 @@ class Library:
             elif type(b) is AudioBook:
                 stats["AudioBook"] += 1
         return stats
+
+
+# ──────────────────────────────────────────
+#  main 함수
+# ──────────────────────────────────────────
+def main():
+    lib = Library("중앙 도서관")
+
+    # 도서 추가
+    lib.add_book(Book("어린왕자", "생텍쥐페리", 96))
+    lib.add_book(EBook("파이썬 입문", "점프 투 파이썬", 300, 2.4))
+    lib.add_book(AudioBook("해리포터", "롤링", 223, 135))
+    lib.add_book(EBook("코스모스", "칼 세이건", 365, 5.1))
+    lib.add_book(AudioBook("사피엔스", "유발 하라리", 638, 312))
+
+    # __str__, __len__ 확인
+    print(lib)
+    print(f"보유 도서 수: {len(lib)}권")
+
+    # add_book + __contains__ 확인
+    new_book = Book("데미안", "헤르만 헤세", 215)
+    lib.add_book(new_book)
+    print("데미안" in lib)   # True
+    print("없는 책" in lib)  # False
+
+    # search 확인
+    results = lib.search("파이썬")
+    for b in results:
+        print(b)
+
+    # remove_book 확인
+    lib.remove_book("데미안")
+    print(f"삭제 후 보유 도서 수: {len(lib)}권")
+
+    # total_reading_time 확인
+    print(f"전체 독서 시간: {lib.total_reading_time()}분")
+
+    # get_stats 확인
+    print(lib.get_stats())
+
+    # 예외처리 확인
+    try:
+        lib.add_book("이건 책이 아님")
+    except TypeError as e:
+        print(f"TypeError: {e}")
+
+    try:
+        lib.remove_book("없는 책")
+    except ValueError as e:
+        print(f"ValueError: {e}")
+
+    # 페이지 수 기준 정렬
+    for b in sorted(lib.books):
+        print(b)
+
+
+if __name__ == "__main__":
+    main()
