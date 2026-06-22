@@ -56,3 +56,49 @@ def print_book_info(book):
     print(book)
 
 
+
+# ──────────────────────────────────────────
+#  Library 클래스
+# ──────────────────────────────────────────
+class Library:
+    def __init__(self, name):
+        self.name = name
+        self.books = []
+
+    def __str__(self):
+        return f"[{self.name}] 보유 도서 {len(self.books)}권"
+
+    def __len__(self):
+        return len(self.books)
+
+    def __contains__(self, title):
+        return any(b.title == title for b in self.books)
+
+    def add_book(self, book):
+        if not isinstance(book, Book):
+            raise TypeError("Book 인스턴스만 추가할 수 있습니다.")
+        self.books.append(book)
+
+    def remove_book(self, title):
+        for b in self.books:
+            if b.title == title:
+                self.books.remove(b)
+                return
+        raise ValueError(f"'{title}' 제목의 도서를 찾을 수 없습니다.")
+
+    def search(self, keyword):
+        return [b for b in self.books if keyword in b.title or keyword in b.author]
+
+    def total_reading_time(self):
+        return sum(b.reading_time() for b in self.books)
+
+    def get_stats(self):
+        stats = {"Book": 0, "EBook": 0, "AudioBook": 0}
+        for b in self.books:
+            if type(b) is Book:
+                stats["Book"] += 1
+            elif type(b) is EBook:
+                stats["EBook"] += 1
+            elif type(b) is AudioBook:
+                stats["AudioBook"] += 1
+        return stats
